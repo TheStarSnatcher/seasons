@@ -1,0 +1,46 @@
+/* Hallmark · v2.0.0 · seasons/summer/index.html · theme: Solstice (manual) · genre: editorial · hero: Poster, sky blue · posture: full-palette */
+/* pre-emit critique: P4 H5 E5 S5 R4 V5 · weakest: P */
+
+:root {
+  --font-display: 'Yeseva One', 'Noto Serif SC', 'Songti SC', serif;
+  --font-body:    'Archivo', system-ui, sans-serif;
+
+  --text-hero-char: clamp(5rem, 12vw, 9rem);
+  --text-section:   clamp(1.75rem, 3.5vw, 3.25rem);
+  --text-lead:  1.3125rem;
+  --text-title: 1.5625rem;
+  --text-md:    1rem;
+  --text-sm:    0.875rem;
+
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 220ms;
+
+  --color-paper:    oklch(97%   0.010 85);
+  --color-paper-2:  oklch(93%   0.014 85);
+  --color-paper-3:  oklch(89%   0.018 85);
+  --color-ink:      oklch(18%   0.009 85);
+  --color-ink-mid:  oklch(48%   0.008 85);
+  --color-accent:   oklch(68%   0.15  72);
+  --color-rule:     oklch(85%   0.010 85);
+  --color-focus:    oklch(68%   0.20  72);
+
+  --color-hero-bg:  oklch(70%   0.09  228);
+  --color-hero-ink: oklch(14%   0.012 228);
+  --color-hero-photo-ink: oklch(97% 0.006 228);
+  --color-scrim:    oklch(12%   0.012 228);
+
+  --color-field-1:  oklch(70%   0.09  228);  /* 晴空蓝 */
+  --color-field-2:  oklch(52%   0.18  148);  /* 夏草绿 */
+  --color-field-3:  oklch(84%   0.14  85);   /* 日照金 */
+  --color-field-4:  oklch(74%   0.04  75);   /* 暖石褐 */
+  --color-field-5:  oklch(40%   0.11  220);  /* 深水蓝 */
+}

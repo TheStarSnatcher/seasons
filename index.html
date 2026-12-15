@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四季</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Noto+Serif+SC:wght@400;700&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <span class="site-header__title">四季</span>
+    <span class="site-header__sub">春 · 夏 · 秋 · 冬</span>
+  </header>
+
+  <!-- 首屏：四板块导航 -->
+  <main class="seasons-index snap-section" aria-label="选择季节">
+
+    <a href="spring/index.html" class="panel panel--spring" aria-label="春 — 探索春季景色">
+      <img class="panel__bg" src="images/spring.jpg" alt="" aria-hidden="true">
+      <div class="panel__top">
+        <span class="panel__term">立春</span>
+        <span class="panel__term-sub">Feb · Mar · Apr</span>
+      </div>
+      <div class="panel__center">
+        <span class="panel__char">春</span>
+      </div>
+      <div class="panel__bottom">
+        <span class="panel__quote">春眠不觉晓，处处闻啼鸟</span>
+        <span class="panel__divider"></span>
+        <span class="panel__latin">Spring</span>
+        <span class="panel__mood">万物复苏</span>
+      </div>
+      <div class="panel__swatch-row" aria-hidden="true">
+        <span class="swatch" style="--c: oklch(72% 0.14 134)"></span>
+        <span class="swatch" style="--c: oklch(85% 0.08 348)"></span>
+        <span class="swatch" style="--c: oklch(78% 0.05 220)"></span>
+        <span class="swatch" style="--c: oklch(42% 0.06 55)"></span>
+        <span class="swatch" style="--c: oklch(86% 0.12 85)"></span>
+      </div>
+    </a>
+
+    <a href="summer/index.html" class="panel panel--summer" aria-label="夏 — 探索夏季景色">
+      <img class="panel__bg" src="images/summer.jpg" alt="" aria-hidden="true">
+      <div class="panel__top">
+        <span class="panel__term">立夏</span>
+        <span class="panel__term-sub">May · Jun · Jul</span>
+      </div>
+      <div class="panel__center">
+        <span class="panel__char">夏</span>
+      </div>
+      <div class="panel__bottom">
+        <span class="panel__quote">接天莲叶无穷碧，映日荷花别样红</span>
+        <span class="panel__divider"></span>
+        <span class="panel__latin">Summer</span>
+        <span class="panel__mood">生机盎然</span>
+      </div>
+      <div class="panel__swatch-row" aria-hidden="true">
+        <span class="swatch" style="--c: oklch(70% 0.09 228)"></span>
+        <span class="swatch" style="--c: oklch(52% 0.18 148)"></span>
+        <span class="swatch" style="--c: oklch(84% 0.14 85)"></span>
+        <span class="swatch" style="--c: oklch(74% 0.04 75)"></span>
+        <span class="swatch" style="--c: oklch(40% 0.11 220)"></span>
+      </div>
+    </a>
+
+    <a href="autumn/index.html" class="panel panel--autumn" aria-label="秋 — 探索秋季景色">
+      <img class="panel__bg" src="images/autumn.jpg" alt="" aria-hidden="true">
+      <div class="panel__top">
+        <span class="panel__term">立秋</span>
+        <span class="panel__term-sub">Aug · Sep · Oct</span>
+      </div>
+      <div class="panel__center">
+        <span class="panel__char">秋</span>
+      </div>
+      <div class="panel__bottom">
+        <span class="panel__quote">停车坐爱枫林晚，霜叶红于二月花</span>
+        <span class="panel__divider"></span>
+        <span class="panel__latin">Autumn</span>
+        <span class="panel__mood">金色丰收</span>
+      </div>
+      <div class="panel__swatch-row" aria-hidden="true">
+        <span class="swatch" style="--c: oklch(60% 0.21 32)"></span>
+        <span class="swatch" style="--c: oklch(46% 0.17 25)"></span>
+        <span class="swatch" style="--c: oklch(72% 0.17 70)"></span>
+        <span class="swatch" style="--c: oklch(28% 0.06 42)"></span>
+        <span class="swatch" style="--c: oklch(76% 0.004 230)"></span>
+      </div>
+    </a>
+
+    <a href="winter/index.html" class="panel panel--winter" aria-label="冬 — 探索冬季景色">
+      <img class="panel__bg" src="images/winter.jpg" alt="" aria-hidden="true">
+      <div class="panel__top">
+        <span class="panel__term">立冬</span>
+        <span class="panel__term-sub">Nov · Dec · Jan</span>
+      </div>
+      <div class="panel__center">
+        <span class="panel__char">冬</span>
+      </div>
+      <div class="panel__bottom">
+        <span class="panel__quote">忽如一夜春风来，千树万树梨花开</span>
+        <span class="panel__divider"></span>
+        <span class="panel__latin">Winter</span>
+        <span class="panel__mood">静谧苍茫</span>
+      </div>
+      <div class="panel__swatch-row" aria-hidden="true">
+        <span class="swatch" style="--c: oklch(93% 0.014 230)"></span>
+        <span class="swatch" style="--c: oklch(26% 0.008 60)"></span>
+        <span class="swatch" style="--c: oklch(34% 0.09 155)"></span>
+        <span class="swatch" style="--c: oklch(82% 0.04 230)"></span>
+        <span class="swatch" style="--c: oklch(44% 0.08 270)"></span>
+      </div>
+    </a>
+
+  </main>
+
+  <!-- 第二屏：春 -->
+  <section class="journey-block snap-section" id="j-spring" aria-label="春季">
+    <div class="journey-block__photo">
+      <img src="images/spring.jpg" sizes="100vw" alt="春季景色" loading="lazy">
+    </div>
+    <div class="journey-block__scrim journey-block__scrim--spring"></div>
+    <div class="poetry-layer" data-season="spring"></div>
+    <div class="journey-block__body">
+      <span class="journey-block__char" aria-hidden="true">春</span>
+      <p class="journey-block__desc">当大地从沉睡中醒来，万物以嫩绿和粉色点缀山野，空气里弥漫着泥土与花朵的气息。</p>
+      <a href="spring/index.html" class="journey-block__link">探索春季</a>
+    </div>
+  </section>
+
+  <!-- 第三屏：夏 -->
+  <section class="journey-block snap-section" id="j-summer" aria-label="夏季">
+    <div class="journey-block__photo">
+      <img src="images/summer.jpg" sizes="100vw" alt="夏季景色" loading="lazy">
+    </div>
+    <div class="journey-block__scrim journey-block__scrim--summer"></div>
+    <div class="poetry-layer" data-season="summer"></div>
+    <div class="journey-block__body">
+      <span class="journey-block__char" aria-hidden="true">夏</span>
+      <p class="journey-block__desc">烈日之下，绿意最为浓烈，大地以最饱满的色彩回应太阳的召唤。</p>
+      <a href="summer/index.html" class="journey-block__link">探索夏季</a>
+    </div>
+  </section>
+
+  <!-- 第四屏：秋 -->
+  <section class="journey-block snap-section" id="j-autumn" aria-label="秋季">
+    <div class="journey-block__photo">
+      <img src="images/autumn.jpg" sizes="100vw" alt="秋季景色" loading="lazy">
+    </div>
+    <div class="journey-block__scrim journey-block__scrim--autumn"></div>
+    <div class="poetry-layer" data-season="autumn"></div>
+    <div class="journey-block__body">
+      <span class="journey-block__char" aria-hidden="true">秋</span>
+      <p class="journey-block__desc">山林以火焰般的色彩告别绿意，金与橙铺满每一寸土地，空气里带着丰收的厚重。</p>
+      <a href="autumn/index.html" class="journey-block__link">探索秋季</a>
+    </div>
+  </section>
+
+  <!-- 第五屏：冬 -->
+  <section class="journey-block snap-section" id="j-winter" aria-label="冬季">
+    <div class="journey-block__photo">
+      <img src="images/winter.jpg" sizes="100vw" alt="冬季景色" loading="lazy">
+    </div>
+    <div class="journey-block__scrim journey-block__scrim--winter"></div>
+    <div class="poetry-layer" data-season="winter"></div>
+    <div class="journey-block__body">
+      <span class="journey-block__char" aria-hidden="true">冬</span>
+      <p class="journey-block__desc">白雪覆盖了一切喧嚣，世界退守进深蓝与灰白之中，唯有松枝与寒梅不肯沉默。</p>
+      <a href="winter/index.html" class="journey-block__link">探索冬季</a>
+    </div>
+  </section>
+
+  <!-- 右侧圆点进度（连续浏览区间显示） -->
+  <nav class="dot-nav" aria-label="季节进度" id="dot-nav">
+    <a href="#j-spring" class="dot" data-target="j-spring" aria-label="春"></a>
+    <a href="#j-summer" class="dot" data-target="j-summer" aria-label="夏"></a>
+    <a href="#j-autumn" class="dot" data-target="j-autumn" aria-label="秋"></a>
+    <a href="#j-winter" class="dot" data-target="j-winter" aria-label="冬"></a>
+  </nav>
+
+  <footer class="page-colophon" role="contentinfo">
+    <small>四季，色彩与风景的探索</small>
+  </footer>
+
+  <script>
+    // Show dot nav only when scrolled past the index panel
+    const indexPanel = document.querySelector('.seasons-index');
+    const dotNav = document.getElementById('dot-nav');
+    const journeyBlocks = document.querySelectorAll('.journey-block');
+    const dots = document.querySelectorAll('.dot-nav .dot');
+
+    // Hide colophon when in journey sections, show on index panel
+    const colophon = document.querySelector('.page-colophon');
+    const indexObs = new IntersectionObserver(([e]) => {
+      dotNav.classList.toggle('dot-nav--visible', !e.isIntersecting);
+      colophon.classList.toggle('is-hidden', !e.isIntersecting);
+    }, { threshold: 0.1 });
+    indexObs.observe(indexPanel);
+
+    // Highlight current season dot
+    const blockObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.intersectionRatio >= 0.5) {
+          const id = e.target.id;
+          dots.forEach(d => d.classList.toggle('dot--active', d.dataset.target === id));
+          // start poetry when section enters view
+          startPoetry(e.target);
+        } else if (e.intersectionRatio < 0.1) {
+          // stop/reset when section leaves
+          stopPoetry(e.target);
+        }
+      });
+    }, { threshold: [0.1, 0.5] });
+    journeyBlocks.forEach(b => blockObs.observe(b));
+
+    // ── Poetry engine ────────────────────────────────────
+    const POEMS = {
+      spring: [
+        ['春眠不觉晓', '处处闻啼鸟', '夜来风雨声', '花落知多少'],
+        ['碧玉妆成一树高', '万条垂下绿丝绦', '不知细叶谁裁出', '二月春风似剪刀'],
+        ['竹外桃花三两枝', '春江水暖鸭先知', '蒌蒿满地芦芽短', '正是河豚欲上时'],
+        ['胜日寻芳泗水滨', '无边光景一时新', '等闲识得东风面', '万紫千红总是春'],
+        ['春色满园关不住', '一枝红杏出墙来', '应怜屐齿印苍苔', '小扣柴扉久不开'],
+      ],
+      summer: [
+        ['接天莲叶无穷碧', '映日荷花别样红', '毕竟西湖六月中', '风光不与四时同'],
+        ['力尽不知热', '但惜夏日长', '锄禾日当午', '汗滴禾下土'],
+        ['绿树阴浓夏日长', '楼台倒影入池塘', '水晶帘动微风起', '满架蔷薇一院香'],
+        ['泉眼无声惜细流', '树阴照水爱晴柔', '小荷才露尖尖角', '早有蜻蜓立上头'],
+        ['黄梅时节家家雨', '青草池塘处处蛙', '有约不来过夜半', '闲敲棋子落灯花'],
+      ],
+      autumn: [
+        ['停车坐爱枫林晚', '霜叶红于二月花', '远上寒山石径斜', '白云生处有人家'],
+        ['湖光秋月两相和', '潭面无风镜未磨', '遥望洞庭山水翠', '白银盘里一青螺'],
+        ['枯藤老树昏鸦', '小桥流水人家', '古道西风瘦马', '夕阳西下断肠人在天涯'],
+        ['空山新雨后', '天气晚来秋', '明月松间照', '清泉石上流'],
+        ['一声梧叶一声秋', '一点芭蕉一点愁', '三更归梦三更后', '落灯花棋未收'],
+      ],
+      winter: [
+        ['忽如一夜春风来', '千树万树梨花开', '散入珠帘湿罗幕', '狐裘不暖锦衾薄'],
+        ['墙角数枝梅', '凌寒独自开', '遥知不是雪', '为有暗香来'],
+        ['千山鸟飞绝', '万径人踪灭', '孤舟蓑笠翁', '独钓寒江雪'],
+        ['绿蚁新醅酒', '红泥小火炉', '晚来天欲雪', '能饮一杯无'],
+        ['日暮苍山远', '天寒白屋贫', '柴门闻犬吠', '风雪夜归人'],
+      ],
+    };
+
+    const poetryTimers = new Map();
+
+    function stopPoetry(block) {
+      const t = poetryTimers.get(block.id);
+      if (t) { t.forEach(id => clearTimeout(id)); poetryTimers.delete(block.id); }
+      const layer = block.querySelector('.poetry-layer');
+      if (layer) { layer.replaceChildren(); layer.style.opacity = '0'; layer.classList.remove('is-drifting'); }
+    }
+
+    function startPoetry(block) {
+      stopPoetry(block);
+      const season = block.dataset.season || block.id.replace('j-', '');
+      const pool = POEMS[season];
+      if (!pool) return;
+      const poem = pool[Math.floor(Math.random() * pool.length)];
+      const layer = block.querySelector('.poetry-layer');
+      if (!layer) return;
+
+      layer.replaceChildren();
+      layer.style.opacity = '1';
+
+      const charDelay   = 300;   // ms between each character (normal recitation pace)
+      const holdBreath  = 200;   // brief pause after last char before drift starts
+      const driftDur    = 600;   // must match CSS transition duration exactly
+      const gapBetween  = 300;   // gap AFTER drift finishes before next line
+
+      // stair step per line: each line drifts this much further left-down
+      const stepX = '-3.2vw';
+      const stepY = '5vh';
+
+      // Build all line wrappers upfront (hidden, stacked at anchor)
+      poem.forEach((line, lineIdx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'poetry-line';
+        wrap.dataset.line = lineIdx;
+        ;[...line].forEach((ch, ci) => {
+          const el = document.createElement('span');
+          el.className = 'poetry-char';
+          el.dataset.char = ci;
+          el.textContent = ch;
+          wrap.appendChild(el);
+        });
+        layer.appendChild(wrap);
+      });
+
+      const timers = [];
+      let cursor = 0;
+
+      poem.forEach((line, lineIdx) => {
+        // Reveal each character of this line
+        ;[...line].forEach((_, ci) => {
+          const delay = cursor;
+          const t = setTimeout(() => {
+            const el = layer.querySelector(`.poetry-line[data-line="${lineIdx}"] .poetry-char[data-char="${ci}"]`);
+            if (el) el.classList.add('is-visible');
+          }, delay);
+          timers.push(t);
+          cursor += charDelay;
+        });
+
+        cursor += holdBreath;
+
+        // After this line is fully shown: shift ALL shown lines (0..lineIdx) together by one step
+        // Each existing line's accumulated shift = its own shift + 1 more step
+        const driftDelay = cursor;
+        const capturedIdx = lineIdx;
+        const driftT = setTimeout(() => {
+          for (let i = 0; i <= capturedIdx; i++) {
+            const wrap = layer.querySelector(`.poetry-line[data-line="${i}"]`);
+            if (!wrap) continue;
+            const prev = parseInt(wrap.dataset.steps || '0', 10);
+            const next = prev + 1;
+            wrap.dataset.steps = next;
+            wrap.style.setProperty('--target-x', `calc(${next} * ${stepX})`);
+            wrap.style.setProperty('--target-y', `calc(${next} * ${stepY})`);
+            wrap.classList.add('is-settled');
+            // fade gradually: steps 1→0.67, 2→0.33, 3→0 (linear over 3 pushes)
+            wrap.style.opacity = String(Math.max(0, 1 - next / 3));
+          }
+        }, driftDelay);
+        timers.push(driftT);
+        cursor += driftDur + gapBetween;
+      });
+
+      // After full poem shown and settled: fade out, then loop
+      const fadeDelay = cursor + 1200;
+      const fadeT = setTimeout(() => {
+        layer.style.opacity = '0';
+        const loopT = setTimeout(() => startPoetry(block), 1000);
+        timers.push(loopT);
+      }, fadeDelay);
+      timers.push(fadeT);
+
+      poetryTimers.set(block.id, timers);
+    }
+  </script>
+
+</body>
+</html>

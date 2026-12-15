@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四季之旅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Noto+Serif+SC:wght@700&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+/* Hallmark · v2.0.0 · seasons/journey.html · shape: Scroll-Snap Season Journey · theme: Solstice (manual) · genre: editorial · job: visit · hero: four full-screen snap sections · signature: scroll-snap 四季连续浏览 · posture: full-palette */
+/* pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none — the scroll is the experience */
+
+:root {
+  --font-display: 'Yeseva One', 'Noto Serif SC', 'Songti SC', serif;
+  --font-body:    'Archivo', system-ui, sans-serif;
+  --font-cjk:     'Noto Serif SC', 'Songti SC', serif;
+
+  --text-hero-char: clamp(5rem, 12vw, 9rem);
+  --text-lead:  1.3125rem;
+  --text-title: 1.5625rem;
+  --text-sm:    0.875rem;
+  --text-xs:    0.75rem;
+
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 220ms;
+  --dur-long:  420ms;
+
+  /* Nav */
+  --color-nav-bg:  oklch(14%  0.008 60);
+  --color-nav-ink: oklch(82%  0.006 60);
+  --color-nav-rule:oklch(100% 0 0 / 10%);
+
+  /* Dot nav */
+  --color-dot-off: oklch(100% 0 0 / 30%);
+  --color-dot-on:  oklch(100% 0 0 / 90%);
+  --color-focus:   oklch(72%  0.22 90);
+
+  /* Season backgrounds */
+  --spring-bg:    oklch(72%  0.14  134);
+  --spring-scrim: oklch(12%  0.012 134);
+  --spring-ink:   oklch(97%  0.006 134);
+
+  --summer-bg:    oklch(70%  0.09  228);
+  --summer-scrim: oklch(12%  0.012 228);
+  --summer-ink:   oklch(97%  0.006 228);
+
+  --autumn-bg:    oklch(60%  0.21  32);
+  --autumn-scrim: oklch(10%  0.014 32);
+  --autumn-ink:   oklch(97%  0.006 32);
+
+  --winter-bg:    oklch(26%  0.014 240);
+  --winter-scrim: oklch(10%  0.008 240);
+  --winter-ink:   oklch(94%  0.010 240);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Top nav ── */
+.top-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 400;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--space-xl);
+  background: var(--color-nav-bg);
+  border-bottom: 1px solid var(--color-nav-rule);
+}
+
+.top-nav__home {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-synthesis: none;
+  color: var(--color-nav-ink);
+  text-decoration: none;
+  line-height: 1;
+}
+.top-nav__home:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+
+.top-nav__detail {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-nav-ink);
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.top-nav__detail:hover { opacity: 1; }
+.top-nav__detail:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+
+/* ── Season blocks ── */
+.season-block {
+  position: relative;
+  height: 100dvh;
+  scroll-snap-align: start;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-top: 56px;
+  padding-bottom: var(--space-3xl);
+}
+
+.season-block__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.season-block__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.season-block__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.season-block__body {
+  position: relative;
+  z-index: 3;
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+  max-width: 1440px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.season-block__char {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-hero-char);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  font-synthesis: none;
+  margin-bottom: var(--space-lg);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.season-block__desc {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  max-width: 52ch;
+  opacity: 0.88;
+  margin-bottom: var(--space-xl);
+  text-wrap: pretty;
+}
+
+.season-block__link {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  padding: var(--space-sm) var(--space-xl);
+  border: 1px solid currentColor;
+  opacity: 0.75;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.season-block__link:hover { opacity: 1; }
+.season-block__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* ── Per-season colours ── */
+#spring { background: var(--spring-bg); color: var(--spring-ink); }
+#spring .season-block__scrim {
+  background: linear-gradient(to top,
+    color-mix(in oklch, var(--spring-scrim) 72%, transparent) 0%,
+    color-mix(in oklch, var(--spring-scrim) 28%, transparent) 50%,
+    color-mix(in oklch, var(--spring-scrim) 6%, transparent) 100%);
+}
+
+#summer { background: var(--summer-bg); color: var(--summer-ink); }
+#summer .season-block__scrim {
+  background: linear-gradient(to top,
+    color-mix(in oklch, var(--summer-scrim) 72%, transparent) 0%,
+    color-mix(in oklch, var(--summer-scrim) 28%, transparent) 50%,
+    color-mix(in oklch, var(--summer-scrim) 6%, transparent) 100%);
+}
+
+#autumn { background: var(--autumn-bg); color: var(--autumn-ink); }
+#autumn .season-block__scrim {
+  background: linear-gradient(to top,
+    color-mix(in oklch, var(--autumn-scrim) 72%, transparent) 0%,
+    color-mix(in oklch, var(--autumn-scrim) 28%, transparent) 50%,
+    color-mix(in oklch, var(--autumn-scrim) 6%, transparent) 100%);
+}
+
+#winter { background: var(--winter-bg); color: var(--winter-ink); }
+#winter .season-block__scrim {
+  background: linear-gradient(to top,
+    color-mix(in oklch, var(--winter-scrim) 72%, transparent) 0%,
+    color-mix(in oklch, var(--winter-scrim) 28%, transparent) 50%,
+    color-mix(in oklch, var(--winter-scrim) 6%, transparent) 100%);
+}
+
+/* ── Dot nav ── */
+.dot-nav {
+  position: fixed;
+  right: var(--space-xl);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-off);
+  transition: background var(--dur-short) var(--ease-out),
+              transform var(--dur-short) var(--ease-out);
+  text-indent: -9999px;
+  overflow: hidden;
+}
+.dot.dot--active {
+  background: var(--color-dot-on);
+  transform: scale(1.5);
+}
+.dot:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* ── Scroll hint ── */
+.scroll-hint {
+  position: fixed;
+  bottom: var(--space-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-dot-on);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  opacity: 1;
+  transition: opacity var(--dur-long) var(--ease-out);
+  pointer-events: none;
+}
+.scroll-hint.is-hidden { opacity: 0; }
+
+.scroll-hint__arrow {
+  width: 1px;
+  height: 32px;
+  background: currentColor;
+  position: relative;
+  overflow: visible;
+}
+.scroll-hint__arrow::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -3px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 40rem) {
+  .dot-nav { display: none; }
+  .top-nav { padding-inline: var(--space-lg); }
+}
+
+/* ── Reduced motion: disable snap ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-snap-type: none; scroll-behavior: auto; }
+  .dot,
+  .top-nav__detail,
+  .season-block__link { transition: none; }
+  .scroll-hint { display: none; }
+}
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav" aria-label="主导航">
+    <a href="index.html" class="top-nav__home">四季</a>
+    <a href="spring/index.html" class="top-nav__detail" id="detail-link">探索春</a>
+  </nav>
+
+  <!-- Spring -->
+  <section class="season-block" id="spring" aria-label="春">
+    <div class="season-block__photo">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Apple-tree_blossoms_2017_G3.jpg/1920px-Apple-tree_blossoms_2017_G3.jpg"
+        srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Apple-tree_blossoms_2017_G3.jpg/960px-Apple-tree_blossoms_2017_G3.jpg 960w,
+                https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Apple-tree_blossoms_2017_G3.jpg/1280px-Apple-tree_blossoms_2017_G3.jpg 1280w,
+                https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Apple-tree_blossoms_2017_G3.jpg/1920px-Apple-tree_blossoms_2017_G3.jpg 1920w"
+        sizes="100vw"
+        alt="粉白色苹果花铺满枝头，衬着蓝天"
+        fetchpriority="high"
+        style="object-position: 55% 40%">
+    </div>
+    <div class="season-block__scrim"></div>
+    <div class="season-block__body">
+      <span class="season-block__char" aria-hidden="true">春</span>
+      <p class="season-block__desc">当大地从沉睡中醒来，万物以嫩绿和粉色点缀山野，空气里弥漫着泥土与花朵的气息。</p>
+      <a href="spring/index.html" class="season-block__link">探索春季</a>
+    </div>
+  </section>
+
+  <!-- Summer -->
+  <section class="season-block" id="summer" aria-label="夏">
+    <div class="season-block__photo">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Wheat_and_chamomille%2C_Kalkense_Meersen%2C_Wetteren%2C_2026.jpg/1920px-Wheat_and_chamomille%2C_Kalkense_Meersen%2C_Wetteren%2C_2026.jpg"
+        srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Wheat_and_chamomille%2C_Kalkense_Meersen%2C_Wetteren%2C_2026.jpg/960px-Wheat_and_chamomille%2C_Kalkense_Meersen%2C_Wetteren%2C_2026.jpg 960w,
+                https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Wheat_and_chamomille%2C_Kalkense_Meersen%2C_Wetteren%2C_2026.jpg/1280px-Wheat_and_chamomille%2C_Kalkense_Meersen%2C_Wetteren%2C_2026.jpg 1280w,
+                https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Wheat_and_chamomille%2C_Kalkense_Meersen%2C_Wetteren%2C_2026.jpg/1920px-Wheat_and_chamomille%2C_Kalkense_Meersen%2C_Wetteren%2C_2026.jpg 1920w"
+        sizes="100vw"
+        alt="蓝天下绿色麦穗与白色雏菊"
+        loading="lazy">
+    </div>
+    <div class="season-block__scrim"></div>
+    <div class="season-block__body">
+      <span class="season-block__char" aria-hidden="true">夏</span>
+      <p class="season-block__desc">烈日之下，绿意最为浓烈，大地以最饱满的色彩回应太阳的召唤。</p>
+      <a href="summer/index.html" class="season-block__link">探索夏季</a>
+    </div>
+  </section>
+
+  <!-- Autumn -->
+  <section class="season-block" id="autumn" aria-label="秋">
+    <div class="season-block__photo">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Common_lime_during_an_autumn_sunset%2C_Christchurch%2C_New_Zealand.jpg/1920px-Common_lime_during_an_autumn_sunset%2C_Christchurch%2C_New_Zealand.jpg"
+        srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Common_lime_during_an_autumn_sunset%2C_Christchurch%2C_New_Zealand.jpg/960px-Common_lime_during_an_autumn_sunset%2C_Christchurch%2C_New_Zealand.jpg 960w,
+                https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Common_lime_during_an_autumn_sunset%2C_Christchurch%2C_New_Zealand.jpg/1280px-Common_lime_during_an_autumn_sunset%2C_Christchurch%2C_New_Zealand.jpg 1280w,
+                https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Common_lime_during_an_autumn_sunset%2C_Christchurch%2C_New_Zealand.jpg/1920px-Common_lime_during_an_autumn_sunset%2C_Christchurch%2C_New_Zealand.jpg 1920w"
+        sizes="100vw"
+        alt="秋日落日下的金黄树冠"
+        loading="lazy">
+    </div>
+    <div class="season-block__scrim"></div>
+    <div class="season-block__body">
+      <span class="season-block__char" aria-hidden="true">秋</span>
+      <p class="season-block__desc">山林以火焰般的色彩告别绿意，金与橙铺满每一寸土地，空气里带着丰收的厚重。</p>
+      <a href="autumn/index.html" class="season-block__link">探索秋季</a>
+    </div>
+  </section>
+
+  <!-- Winter -->
+  <section class="season-block" id="winter" aria-label="冬">
+    <div class="season-block__photo">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/D%C3%BClmen%2C_Umland_--_2014_--_7056.jpg/1920px-D%C3%BClmen%2C_Umland_--_2014_--_7056.jpg"
+        srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/D%C3%BClmen%2C_Umland_--_2014_--_7056.jpg/960px-D%C3%BClmen%2C_Umland_--_2014_--_7056.jpg 960w,
+                https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/D%C3%BClmen%2C_Umland_--_2014_--_7056.jpg/1280px-D%C3%BClmen%2C_Umland_--_2014_--_7056.jpg 1280w,
+                https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/D%C3%BClmen%2C_Umland_--_2014_--_7056.jpg/1920px-D%C3%BClmen%2C_Umland_--_2014_--_7056.jpg 1920w"
+        sizes="100vw"
+        alt="晨雾中裸树剪影映在日出天空下"
+        loading="lazy"
+        style="object-position: 50% 45%">
+    </div>
+    <div class="season-block__scrim"></div>
+    <div class="season-block__body">
+      <span class="season-block__char" aria-hidden="true">冬</span>
+      <p class="season-block__desc">白雪覆盖了一切喧嚣，世界退守进深蓝与灰白之中，唯有松枝与寒梅不肯沉默。</p>
+      <a href="winter/index.html" class="season-block__link">探索冬季</a>
+    </div>
+  </section>
+
+  <!-- Dot nav -->
+  <nav class="dot-nav" aria-label="季节进度">
+    <a href="#spring" class="dot dot--active" data-season="spring" aria-label="春"></a>
+    <a href="#summer" class="dot" data-season="summer" aria-label="夏"></a>
+    <a href="#autumn" class="dot" data-season="autumn" aria-label="秋"></a>
+    <a href="#winter" class="dot" data-season="winter" aria-label="冬"></a>
+  </nav>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" aria-hidden="true" id="scroll-hint">
+    <span>向下滚动</span>
+    <span class="scroll-hint__arrow"></span>
+  </div>
+
+  <script>
+    const sections = document.querySelectorAll('.season-block');
+    const dots = document.querySelectorAll('.dot-nav .dot');
+    const detailLink = document.getElementById('detail-link');
+    const scrollHint = document.getElementById('scroll-hint');
+
+    const detailUrls = {
+      spring: 'spring/index.html',
+      summer: 'summer/index.html',
+      autumn: 'autumn/index.html',
+      winter: 'winter/index.html',
+    };
+    const detailLabels = {
+      spring: '探索春季',
+      summer: '探索夏季',
+      autumn: '探索秋季',
+      winter: '探索冬季',
+    };
+
+    // Update active dot and nav link when a section enters view
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.intersectionRatio >= 0.5) {
+          const id = e.target.id;
+          dots.forEach(d => d.classList.toggle('dot--active', d.dataset.season === id));
+          detailLink.href = detailUrls[id];
+          detailLink.textContent = detailLabels[id];
+          // Hide scroll hint once user has scrolled past first section
+          if (id !== 'spring') scrollHint.classList.add('is-hidden');
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(s => obs.observe(s));
+
+    // Also hide hint on first scroll
+    window.addEventListener('scroll', () => {
+      scrollHint.classList.add('is-hidden');
+    }, { once: true, passive: true });
+  </script>
+
+</body>
+</html>
